@@ -10,9 +10,9 @@ import { NAV, ENLACES, HERO } from '@/lib/contenido-italia';
  */
 export function SiteNav() {
   return (
-    <div className="fixed inset-x-0 top-0 z-20 px-4 pt-4 sm:px-6 sm:pt-5">
+    <div className="fixed inset-x-0 top-0 z-20 px-3 pt-3 sm:px-6 sm:pt-5">
       <nav
-        className="glass mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-[var(--radius-pill)] px-5 py-3"
+        className="glass mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-[24px] px-4 py-2.5 sm:gap-4 sm:rounded-[var(--radius-pill)] sm:px-5 sm:py-3"
         aria-label="Navigazione principale"
       >
         <a href="#" aria-label="Dinvbox Web Italia — home" className="shrink-0">
@@ -22,7 +22,7 @@ export function SiteNav() {
             width={120}
             height={33}
             priority
-            className="h-auto w-[100px] sm:w-[120px]"
+            className="h-auto w-[90px] sm:w-[120px]"
           />
         </a>
 
@@ -42,7 +42,7 @@ export function SiteNav() {
           <a href={ENLACES.accedi} className="btn btn-glass hidden !px-5 !py-2.5 !text-[15px] sm:inline-flex">
             Accedi
           </a>
-          <a href={ENLACES.creaAccount} className="btn btn-primary !px-5 !py-2.5 !text-[15px]">
+          <a href={ENLACES.creaAccount} className="btn btn-primary !px-4 !py-2 !text-[13px] sm:!px-5 sm:!py-2.5 sm:!text-[15px]">
             {HERO.azione}
           </a>
         </div>

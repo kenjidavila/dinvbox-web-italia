@@ -8,7 +8,7 @@ import { PIEDE } from '@/lib/contenido-italia';
 export function SitePie() {
   return (
     <footer className="bg-[#081835] text-white" id="contatti">
-      <div className="mx-auto max-w-6xl px-6 py-16">
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
             <Image
@@ -16,7 +16,7 @@ export function SitePie() {
               alt="Dinvbox Italia"
               width={160}
               height={44}
-              className="h-auto w-[140px]"
+              className="h-auto w-[120px] sm:w-[140px]"
             />
             <p className="mt-4 text-sm font-medium text-white/80">{PIEDE.descrittore}</p>
             <p className="mt-2 text-sm text-white/50">{PIEDE.motto}</p>

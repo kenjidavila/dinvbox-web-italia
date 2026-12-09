@@ -16,7 +16,7 @@ function Flecha() {
 
 export function Verbos() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-24" id="soluzioni">
+    <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24" id="soluzioni">
       <div className="grid gap-5 md:grid-cols-3">
         {VERBOS.map((v) => (
           <a
@@ -41,8 +41,8 @@ export function Verbos() {
 
 export function Normativa() {
   return (
-    <section className="py-24" style={{ background: 'rgba(0,0,0,0.025)' }}>
-      <div className="mx-auto max-w-4xl px-6 text-center">
+    <section className="py-16 sm:py-24" style={{ background: 'rgba(0,0,0,0.025)' }}>
+      <div className="mx-auto max-w-4xl px-5 text-center sm:px-6">
         <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#009246]">{NORMATIVA.cappello}</p>
         <h2 className="mt-4 text-balance text-[var(--fs-title-1)] font-semibold tracking-[var(--tracking-display)] text-[#1d1d1f]">
           {NORMATIVA.titolo[0]}
@@ -51,7 +51,7 @@ export function Normativa() {
         <p className="mt-5 text-pretty text-[17px] leading-[var(--lh-body)] text-[#1d1d1f]/60">{NORMATIVA.introduzione}</p>
         <div className="mt-12 grid gap-5 text-left sm:grid-cols-3">
           {NORMATIVA.sigilli.map((s) => (
-            <div key={s.titolo} className="glass rounded-[28px] p-7">
+            <div key={s.titolo} className="glass rounded-[20px] p-5 sm:rounded-[28px] sm:p-7">
               <h3 className="text-[15px] font-semibold text-[#0C376C]">{s.titolo}</h3>
               <p className="mt-2 text-[15px] leading-[var(--lh-body)] text-[#1d1d1f]/60">{s.testo}</p>
             </div>
@@ -67,13 +67,13 @@ export function Normativa() {
 
 export function Pasos() {
   return (
-    <section className="mx-auto max-w-5xl px-6 py-24">
+    <section className="mx-auto max-w-5xl px-5 py-16 sm:px-6 sm:py-24">
       <h2 className="text-center text-[var(--fs-title-1)] font-semibold tracking-[var(--tracking-display)] text-[#1d1d1f]">
         {PASSI.titolo}
       </h2>
       <div className="mt-14 grid gap-6 md:grid-cols-3">
         {PASSI.passi.map((p, i) => (
-          <div key={p.titolo} className="glass relative rounded-[28px] p-8">
+          <div key={p.titolo} className="glass relative rounded-[20px] p-6 sm:rounded-[28px] sm:p-8">
             <span className="absolute -top-4 left-8 flex h-8 w-8 items-center justify-center rounded-[var(--radius-pill)] bg-[#009246] text-[15px] font-semibold text-white">
               {i + 1}
             </span>
@@ -88,8 +88,8 @@ export function Pasos() {
 
 export function Preguntas() {
   return (
-    <section className="py-24" id="faq" style={{ background: 'rgba(0,0,0,0.025)' }}>
-      <div className="mx-auto max-w-3xl px-6">
+    <section className="py-16 sm:py-24" id="faq" style={{ background: 'rgba(0,0,0,0.025)' }}>
+      <div className="mx-auto max-w-3xl px-5 sm:px-6">
         <h2 className="text-center text-[var(--fs-title-1)] font-semibold tracking-[var(--tracking-display)] text-[#1d1d1f]">
           {FAQ.titolo}
         </h2>
@@ -110,7 +110,7 @@ export function Preguntas() {
 
 export function Cierre() {
   return (
-    <section className="mx-auto max-w-4xl px-6 py-28 text-center">
+    <section className="mx-auto max-w-4xl px-5 py-20 text-center sm:px-6 sm:py-28">
       <h2 className="text-balance text-[clamp(2rem,5vw,var(--fs-display-2))] font-semibold leading-[var(--lh-display)] tracking-[var(--tracking-display)] text-[#1d1d1f]">
         {CHIUSURA.titolo}
       </h2>
@@ -127,7 +127,7 @@ export function Cierre() {
 
 export function Precios() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-24" id="prezzi">
+    <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24" id="prezzi">
       <h2 className="text-center text-balance text-[var(--fs-title-1)] font-semibold tracking-[var(--tracking-display)] text-[#1d1d1f]">
         {PREZZI.titolo}
       </h2>
@@ -135,7 +135,7 @@ export function Precios() {
         {PIANI.map((p) => (
           <div
             key={p.nome}
-            className={`glass flex flex-col rounded-[28px] p-7 ${
+            className={`glass flex flex-col rounded-[20px] p-5 sm:rounded-[28px] sm:p-7 ${
               'evidenziato' in p && p.evidenziato ? 'ring-2 ring-[#0C376C]' : ''
             }`}
           >

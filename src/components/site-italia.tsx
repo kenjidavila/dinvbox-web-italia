@@ -1,6 +1,6 @@
 import { SiteNav } from './site-nav';
 import { SiteHero } from './site-hero';
-import { Fatturazione, Erp, Saas, Chiusura } from './site-secciones';
+import { Fatturazione, Erp, Saas, Domande, Chiusura } from './site-secciones';
 import { SitePie } from './site-pie';
 
 /**
@@ -16,6 +16,7 @@ export function SiteItalia() {
         <Fatturazione />
         <Erp />
         <Saas />
+        <Domande />
         <Chiusura />
       </main>
       <SitePie />

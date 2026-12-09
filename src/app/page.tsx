@@ -19,7 +19,7 @@ export default function Page() {
 
   const onZoomDone = useCallback(() => {
     // Pequeña pausa para que el logo se vea antes de mostrar el sitio
-    setTimeout(() => setCicloTerminado(true), 1200);
+    setTimeout(() => setCicloTerminado(true), 500);
   }, []);
 
   return (

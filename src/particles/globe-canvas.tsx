@@ -75,12 +75,12 @@ const ZOOM_TARGET_Z = 1.10;
 /** Distancia inicial: el encuadre clasico del mundo entero. */
 const ZOOM_START_Z = CAMERA_Z;
 /** Tau del zoom absorbente (segundos). Lento para que se sienta el viaje. */
-const ZOOM_TAU = 1.3;
+const ZOOM_TAU = 0.7;
 /**
  * Tau de la explosion de particulas al llegar a Italia: las particulas
  * se dispersan desde la superficie hacia fuera de la pantalla.
  */
-const BURST_TAU = 0.8;
+const BURST_TAU = 0.45;
 /** Momento en el que empieza la explosion (progreso del zoom 0..1). */
 const BURST_AT = 0.96;
 
@@ -92,7 +92,7 @@ const TILT_X = -0.14;
  * exponencial el 95% del recorrido se cubre en 3 tau: algo mas de dos segundos,
  * que arrancan decididos y llegan posandose.
  */
-const FOCUS_TAU = 0.75;
+const FOCUS_TAU = 0.4;
 
 /**
  * Cuanto tarda el mundo en acabar de girar hasta una sede, en milisegundos,

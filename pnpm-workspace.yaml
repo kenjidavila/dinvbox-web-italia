@@ -1,0 +1,7 @@
+# Dependencias autorizadas a ejecutar scripts de instalacion. pnpm 11 los
+# bloquea por defecto y deja aqui un marcador sin resolver; con el marcador
+# puesto, `pnpm install` avisa y CI se queda sin sharp (los scripts de
+# assets) ni sin el resolvedor nativo de eslint.
+allowBuilds:
+  sharp: true
+  unrs-resolver: true

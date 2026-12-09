@@ -1,0 +1,261 @@
+@import 'tailwindcss';
+
+/* Dinvbox — mundo plateado sobre blanco. La paleta es deliberadamente corta:
+   el azul marino y el rojo salen del logo, y todo lo demas son neutros. */
+@theme {
+  --color-navy: #081835;
+  --color-navy-2: #10213c;
+  --color-brand-red: #d81222;
+  --color-paper: #fefefe;
+  --color-silver: #b2b9c2;
+  --color-silver-ink: #7a828c;
+
+  /* Tipografia de ELISE WEB: stack nativa Apple primero, Inter como fallback
+     cross-device (self-hosted), Source Serif 4 para acentos y JetBrains Mono
+     para labels. */
+  --sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', var(--font-inter, 'Inter'), system-ui,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --serif: var(--font-serif, 'Source Serif 4'), Georgia, serif;
+  --mono: var(--font-mono, 'JetBrains Mono'), monospace;
+
+  --font-sans: var(--sans);
+  --font-display: var(--serif);
+
+  /* La didona de la leyenda. La carga next/font desde el propio dominio y deja
+     el nombre real en --font-display; aqui solo se le pone el respaldo. */
+  --font-display: var(--font-display-loaded), 'Didot', 'Bodoni 72', Georgia, serif;
+
+  /* Tokens de tipografia de ELISE WEB */
+  --tracking-display: -0.02em;
+  --tracking-ui: -0.022em;
+  --tracking-body: 0;
+  --fs-display-1: 48px;
+  --fs-display-2: 40px;
+  --fs-display-3: 34px;
+  --fs-title-1: 28px;
+  --fs-title-2: 24px;
+  --fs-title-3: 20px;
+  --fs-body-1: 17px;
+  --fs-body-2: 15px;
+  --fs-caption-1: 13px;
+  --fs-caption-2: 12px;
+  --lh-display: 1.08;
+  --lh-body: 1.47;
+
+
+  /* ═══ LIQUID GLASS DE ELISE WEB ═══ */
+  --radius-pill: 980px;
+  --ink: #1d1d1f;
+  --blue: #0071e3;
+
+  --vidrio: rgba(255, 255, 255, 0.5);
+  --vidrio-canto: rgba(0, 0, 0, 0.1);
+  --vidrio-filo: rgba(255, 255, 255, 0.92);
+  --vidrio-cuerpo:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.04), inset 0 4px 10px -6px rgba(0, 0, 0, 0.08),
+    inset 0 -10px 16px -12px rgba(0, 0, 0, 0.14);
+  --vidrio-filtro: blur(26px) saturate(180%) brightness(0.985);
+  --vidrio-poso: 0 1px 2px rgba(0, 0, 0, 0.05), 0 12px 28px -12px rgba(0, 0, 0, 0.2);
+
+  --canto-filtro: blur(4px);
+  --canto-luz: rgba(255, 255, 255, 0.38);
+  --canto-rebote: rgba(255, 255, 255, 0.26);
+  --canto-velo: transparent;
+
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)' opacity='0.09'/%3E%3C/svg%3E");
+}
+
+:root {
+  --navy: #081835;
+  --paper: #fefefe;
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--navy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+/* La pagina SI hace scroll: ese recorrido es lo que despliega la franja de
+   sedes. El mundo va fijo, asi que no se mueve con el. */
+body {
+  overflow-x: hidden;
+}
+
+/* Relevo del logotipo: el nuevo entra por arriba y empuja al anterior hacia
+   abajo. Como el vocablo "dinvbox" es identico en los tres, lo que el ojo
+   sigue durante el barrido son la bandera, la barra y el rotulo — que es
+   justo la lectura buscada: no cambia el logo, cambian el pais y sus
+   colores. */
+@keyframes brand-enter {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes brand-exit {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.brand-enter {
+  animation: brand-enter 900ms cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+
+.brand-exit {
+  animation: brand-exit 900ms cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+
+/* La frase entra en dos tiempos: primero la pregunta desde la izquierda y,
+   con un compas de espera, el saludo desde la derecha. Ese retardo es lo que
+   las encadena como pregunta y respuesta en vez de como dos etiquetas. */
+@keyframes ready-in {
+  from {
+    opacity: 0;
+    transform: translateX(-0.7em);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes welcome-in {
+  from {
+    opacity: 0;
+    transform: translateX(0.7em);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ready-in {
+  animation: ready-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.welcome-in {
+  animation: welcome-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 620ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-enter,
+  .brand-exit,
+  .ready-in,
+  .welcome-in {
+    animation: none;
+  }
+}
+
+
+/* ═══ BOTONES Y LIQUID GLASS DE ELISE WEB ═══ */
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: var(--tracking-ui);
+  line-height: 1.2;
+  padding: 11px 22px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease,
+    opacity 0.15s;
+}
+.btn:active:not(:disabled) {
+  opacity: 0.82;
+  transform: translateY(0);
+}
+
+/* El anillo del canto: mascara exclude que recorta el borde de 4px */
+.btn-glass::before,
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 4px;
+  backdrop-filter: var(--canto-filtro);
+  -webkit-backdrop-filter: var(--canto-filtro);
+  background: linear-gradient(
+    148deg,
+    var(--canto-luz) 0%,
+    rgba(255, 255, 255, 0.07) 14%,
+    var(--canto-velo) 36%,
+    var(--canto-velo) 66%,
+    rgba(255, 255, 255, 0.06) 86%,
+    var(--canto-rebote) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.btn-glass,
+.glass {
+  background-color: var(--vidrio);
+  background-image: var(--grano);
+  background-blend-mode: soft-light;
+  border-color: var(--vidrio-canto);
+  -webkit-backdrop-filter: var(--vidrio-filtro);
+  backdrop-filter: var(--vidrio-filtro);
+  box-shadow:
+    inset 0 1px 0 0 var(--vidrio-filo),
+    var(--vidrio-cuerpo),
+    var(--vidrio-poso);
+}
+
+.btn-primary {
+  background: #0C376C;
+  color: #fff;
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 4px -2px rgba(0, 0, 0, 0.2),
+    0 1px 2px rgba(12, 55, 108, 0.2),
+    0 12px 28px -12px rgba(12, 55, 108, 0.4);
+}
+
+.btn-ghost {
+  color: #0C376C;
+}

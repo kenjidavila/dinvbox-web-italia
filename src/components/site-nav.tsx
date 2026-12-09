@@ -1,0 +1,52 @@
+'use client';
+
+import Image from 'next/image';
+import { NAV, ENLACES, HERO } from '@/lib/contenido-italia';
+
+/**
+ * Barra de navegación con LIQUID GLASS de elise-web: capsula pill con
+ * .glass (vidrio esmerilado con canto refractado), logo a la izquierda,
+ * enlaces al centro, acciones a la derecha con .btn y .btn-primary.
+ */
+export function SiteNav() {
+  return (
+    <div className="fixed inset-x-0 top-0 z-20 px-4 pt-4 sm:px-6 sm:pt-5">
+      <nav
+        className="glass mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-[var(--radius-pill)] px-5 py-3"
+        aria-label="Navigazione principale"
+      >
+        <a href="#" aria-label="Dinvbox Web Italia — home" className="shrink-0">
+          <Image
+            src="/logos/italia.png"
+            alt="Dinvbox Italia"
+            width={120}
+            height={33}
+            priority
+            className="h-auto w-[100px] sm:w-[120px]"
+          />
+        </a>
+
+        <div className="hidden items-center gap-1 md:flex">
+          {NAV.map((s) => (
+            <a
+              key={s.etichetta}
+              href={s.href}
+              className="rounded-[var(--radius-pill)] px-4 py-2 text-[15px] text-[#1d1d1f]/70 transition-colors hover:bg-black/[0.04] hover:text-[#1d1d1f]"
+            >
+              {s.etichetta}
+            </a>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <a href={ENLACES.accedi} className="btn btn-glass hidden !px-5 !py-2.5 !text-[15px] sm:inline-flex">
+            Accedi
+          </a>
+          <a href={ENLACES.creaAccount} className="btn btn-primary !px-5 !py-2.5 !text-[15px]">
+            {HERO.azione}
+          </a>
+        </div>
+      </nav>
+    </div>
+  );
+}

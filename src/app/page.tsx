@@ -10,9 +10,10 @@ import { SiteItalia } from '@/components/site-italia';
  * Flujo:
  *   1. Hero con el globo de partículas que hace zoom absorbente hacia
  *      Italia, explota y muestra el logo.
- *   2. Cuando termina el ciclo (onZoomDone), aparece el sitio web
- *      completo con estructura de dinvbox-espana, en italiano, con
- *      navegación liquid glass.
+ *   2. Cuando termina el ciclo (onZoomDone), el Hero se DESMONTA (el loop
+ *      de requestAnimationFrame se cancela en el cleanup del useEffect) y
+ *      aparece el sitio web completo. La animación para exactamente ahí:
+ *      el globo ya no consume CPU ni GPU.
  */
 export default function Page() {
   const [cicloTerminado, setCicloTerminado] = useState(false);
@@ -24,9 +25,9 @@ export default function Page() {
 
   return (
     <main className="relative">
-      {/* Fase 1: el globo absorbente */}
-      <Hero onZoomDone={onZoomDone} />
-      {/* Fase 2: el sitio web (aparece tras el ciclo) */}
+      {/* Fase 1: el globo absorbente — se desmonta al terminar, el RAF se cancela */}
+      {!cicloTerminado && <Hero onZoomDone={onZoomDone} />}
+      {/* Fase 2: el sitio web (aparece tras el ciclo, el globo ya no renderiza) */}
       {cicloTerminado && <SiteItalia />}
     </main>
   );

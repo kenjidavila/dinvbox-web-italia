@@ -1,170 +1,184 @@
 /**
- * Todo el texto del sito Dinvbox Web Italia, in italiano.
- * Estructura identica a la de dinvbox-espana, tradotta e adattata.
- * Tutte le chiavi sono in italiano puro.
+ * COPY FINAL DEFINITIVO — www.rondo.technology (Dinvbox Web Italia)
+ * Todo el texto del sitio en italiano.
  */
 
+// ─── Hero del globo ───
+export const HERO_GLOBO = {
+  lead: 'Basta aspettare: emetti, ricevi, contabilizzi. Chiudi il mese senza fogli di calcolo.',
+  tail: 'Fatturiamo elettronicamente dal 2009, prima che fosse obbligatorio. Per partite IVA e piccole imprese.',
+  ask: 'Pronto a vedere i tuoi numeri chiari?',
+  question: 'Sei pronto?',
+  greeting: 'Benvenuto',
+  h1Hidden: 'Dinvbox',
+  title: 'Dinvbox',
+} as const;
+
+// ─── Franja de sedes ───
+export const SEDES = [
+  { id: 'mx', name: 'México', lat: 23.6, lon: -102.5 },
+  { id: 'es', name: 'España', lat: 40.3, lon: -3.7 },
+  { id: 'nl', name: 'Paesi Bassi', lat: 52.2, lon: 5.5 },
+  { id: 'do', name: 'Rep. Dominicana', lat: 18.8, lon: -70.2 },
+  { id: 'uk', name: 'Londra', lat: 51.5, lon: -0.13 },
+  { id: 'lu', name: 'Lussemburgo', lat: 49.8, lon: 6.1 },
+  { id: 'it', name: 'Italia', lat: 41.9, lon: 12.5, href: 'https://app.rondo.technology' },
+] as const;
+
+export const COPYRIGHT = '© Dinvbox Copyright 2026. Tutti i diritti riservati';
+
+// ─── Nav ───
 export const NAV = [
-  { etichetta: 'Fattura', href: '#fattura' },
-  { etichetta: 'Controlla', href: '#controlla' },
-  { etichetta: 'Cresci', href: '#cresci' },
-  { etichetta: 'Risorse', href: '#risorse' },
+  { etichetta: 'Fatturazione', href: '#fatturazione' },
+  { etichetta: 'ERP', href: '#erp' },
+  { etichetta: 'Account', href: '#account' },
   { etichetta: 'Contatti', href: '#contatti' },
 ] as const;
 
+export const ENLACES = {
+  creaAccount: 'https://app.rondo.technology',
+  accedi: 'https://app.rondo.technology',
+  scopri: '#fatturazione',
+} as const;
+
+// ─── Hero del sitio (después del globo) ───
 export const HERO = {
-  cappello: 'Strumenti tecnologici per la tua attività',
-  parolaGira: ['Cresci', 'Crea', 'Fattura', 'Controlla'] as const,
-  restoTitolo: 'senza perdere il controllo.',
-  introduzione:
-    'Fatturazione elettronica, contabilità e gestione documentale in un\'unica piattaforma. ' +
-    'Tu ti dedichi al tuo business, noi pensiamo a mantenerlo tutto in regola.',
-  chiusura: 'Inizia gratis, senza carta.',
-  azione: 'Crea il tuo account gratis',
-  azioneSecondaria: 'Scopri Dinvbox',
-  nota: 'Senza carta · Senza pensieri · Solo risultati',
+  cappello: 'Fatturazione elettronica e ERP per l\'Italia',
+  parolaGira: ['Emetti', 'Ricevi', 'Contabilizza', 'Chiudi'] as const,
+  restoTitolo: 'il mese senza fogli di calcolo.',
+  introduzione: HERO_GLOBO.lead,
+  chiusura: HERO_GLOBO.tail,
+  azione: 'Crea il tuo account',
+  azioneSecondaria: 'Scopri di più',
+  nota: HERO_GLOBO.ask,
 } as const;
 
 export const ROTULOS = {
   folio: '01',
   sezione: 'F',
   sede: 'Roma, IT',
-  stato: 'Fatturazione elettronica attiva',
+  stato: 'SdI attivo',
 } as const;
 
-export const ENLACES = {
-  creaAccount: 'https://app.rondo.technology/registro',
-  accedi: 'https://app.rondo.technology',
-  scopri: '#soluzioni',
-} as const;
-
-export const VERBOS = [
-  {
-    verbo: 'Fattura',
-    prodotto: 'Dinvbox Italia',
-    titolo: 'Dal documento alla fattura conforme.',
-    testo:
-      'Preventivi, proforma e fatture in pochi minuti, ognuna conforme all\'Agenzia delle ' +
-      'Entrate e verificata prima di arrivare al tuo cliente.',
-    da: 'Da 0 €',
-    href: '#fattura',
-  },
-  {
-    verbo: 'Controlla',
-    prodotto: 'Dinvbox Files',
-    titolo: 'Il tuo ERP, sotto controllo.',
-    testo: 'Il tuo ERP completo: contabilità, documenti e gestione aziendale in un\'unica piattaforma, con Dinvbox Files per ogni documento al suo posto.',
-    da: 'Da 49 €',
-    href: '#controlla',
-  },
-  {
-    verbo: 'Cresci',
-    prodotto: 'Soluzioni su misura',
-    titolo: 'Cresci senza cambiare strumento.',
-    testo: 'Soluzioni su misura per la tua azienda.',
-    da: 'Su misura',
-    href: '#cresci',
-  },
-] as const;
-
-export const NORMATIVA = {
-  cappello: 'Normativa 2026',
-  titolo: ['La normativa cambia ogni anno. ', 'Il tuo modo di rispettarla no dovrebbe.'] as const,
-  introduzione:
-    'La fatturazione elettronica tra imprese segna il passo dei prossimi anni. ' +
-    'Con Dinvbox non insegui la legge: la tua fatturazione nasce già conforme, e quando la ' +
-    'norma cambia, la piattaforma si aggiorna prima che tocchi a te.',
-  sigilli: [
-    {
-      titolo: 'Fatturazione elettronica attiva',
-      testo: 'I tuoi registri di fatturazione, verificabili presso l\'Agenzia delle Entrate.',
-    },
-    {
-      titolo: 'FatturaPA',
-      testo: 'Fattura alla pubblica amministrazione senza uscire dalla piattaforma.',
-    },
-    {
-      titolo: 'I tuoi dati, protetti',
-      testo: 'GDPR e crittografia. I tuoi dati sono tuoi, anche se te ne vai.',
-    },
-  ] as const,
-  azione: 'Mettiti in regola in 2 minuti',
-} as const;
-
-export const PASSI = {
-  titolo: 'La tua prima fattura, in tre passi.',
-  passi: [
-    { titolo: 'Crea il tuo account gratis.', testo: 'Senza carta, in meno di un minuto.' },
-    {
-      titolo: 'Configura la tua azienda.',
-      testo: 'Dati fiscali, logo e catalogo.',
-    },
+// ─── Sección 2: Fatturazione elettronica ───
+export const FATTURAZIONE = {
+  kicker: 'Fatturazione elettronica',
+  titolo: 'Lo stato di ogni fattura, sempre sotto i tuoi occhi.',
+  blocchi: [
     {
       titolo: 'Emetti e dimentica.',
-      testo: 'La tua fattura esce validata e conforme dal primo tentativo.',
+      testo: 'Se lo SdI rifiuta, correggi e reinvii. Senza duplicati.',
+    },
+    {
+      titolo: 'Le fatture dei fornitori arrivano da sole.',
+      testo: 'Già registrate, niente email.',
+    },
+    {
+      titolo: 'Sai sempre dove è ogni fattura.',
+      testo: 'Tracking + dashboard.',
+    },
+    {
+      titolo: 'Dati fiscali in un posto.',
+      testo: 'P.IVA, Codice SDI e PEC. Webhook auto-registrato.',
     },
   ] as const,
-};
+} as const;
 
+// ─── Sección 3: L'ERP completo ───
+export const ERP = {
+  kicker: 'L\'ERP completo',
+  titolo: 'Non solo fatture. Tutta la tua azienda, in un posto.',
+  gruppi: [
+    {
+      titolo: 'Vendite',
+      punti: ['Fatture, preventivi, proforme', 'Listini EUR', 'Numerazione automatica'],
+    },
+    {
+      titolo: 'Acquisti',
+      punti: ['Le passive SdI si contabilizzano da sole'],
+    },
+    {
+      titolo: 'Contabilità',
+      punti: ['Libro mastro automatico', 'Anno fiscale automatico'],
+    },
+    {
+      titolo: 'IVA',
+      punti: ['22/10/5/4%, esenti, reverse charge', 'Codici Natura pronti'],
+    },
+    {
+      titolo: 'Altro',
+      punti: ['Magazzino perpetuo', 'Team con 4 ruoli'],
+    },
+  ] as const,
+} as const;
+
+// ─── Sección 4: Il tuo conto SaaS ───
+export const SAAS = {
+  kicker: 'Il tuo conto SaaS',
+  titolo: 'Il tuo ERP, pronto in pochi minuti.',
+  punti: [
+    'Alta automatica con P.IVA e codice fiscale',
+    'Server e DB per cliente in Europa',
+    'Pagamento online',
+    'Niente cancellazione automatica',
+    'status.rondo.technology',
+  ] as const,
+} as const;
+
+// ─── Sección 5: Chiusura ───
+export const CHIUSURA = {
+  titolo: 'La prossima fattura parte da qui.',
+  testo: 'Crea il tuo account: bastano P.IVA e codice fiscale.',
+  azione: 'Crea il tuo account',
+} as const;
+
+// ─── FAQ ───
 export const FAQ = {
   titolo: 'Domande frequenti',
   domande: [
     {
       d: 'Mi serve la carta per iniziare?',
-      r: 'No. Crei il tuo account e fatturi. Paghi solo se scegli un piano a pagamento.',
+      r: 'No. Crei il tuo account e inizi subito. Paghi solo se scegli un piano a pagamento.',
     },
     {
-      d: 'Con Dinvbox rispetto la normativa italiana?',
-      r:
-        'Sì. Ogni fattura viene generata e validata secondo la normativa vigente, e la ' +
-        'piattaforma si aggiorna quando la norma cambia.',
+      d: 'Quanto tempo serve per avere il mio ERP?',
+      r: 'Pochi minuti: basta P.IVA e codice fiscale, il sito si crea automaticamente.',
     },
     {
       d: 'I miei dati sono al sicuro?',
-      r:
-        'Sì. GDPR nativo, crittografia e server nell\'UE. I tuoi dati restano tuoi, ' +
-        'anche se decidi di lasciarci.',
+      r: 'Sì. Server e database per cliente in Europa, GDPR nativo e niente cancellazione automatica.',
     },
   ] as const,
 };
 
-export const CHIUSURA = {
-  titolo: 'Crea, fattura, controlla e crescici. Da oggi.',
-} as const;
-
+// ─── Pie ───
 export const PIEDE = {
-  descrittore: 'Strumenti tecnologici per le aziende.',
-  motto: 'Sviluppiamo tecnologia fiscale da prima che andasse di moda.',
+  descrittore: 'Fatturazione elettronica e ERP per l\'Italia.',
+  motto: 'Fatturiamo elettronicamente dal 2009, prima che fosse obbligatorio.',
   colonne: [
     {
-      titolo: 'Fattura',
-      nota: 'Fatturazione elettronica',
+      titolo: 'Fatturazione',
+      nota: 'SdI · FatturaPA',
       link: [
-        { etichetta: 'Fatturazione', href: '#fattura' },
-        { etichetta: 'Prezzi', href: '#prezzi' },
+        { etichetta: 'Fatturazione elettronica', href: '#fatturazione' },
+        { etichetta: 'Stato fatture', href: '#fatturazione' },
       ],
     },
     {
-      titolo: 'Controlla',
-      nota: 'Dinvbox Files',
+      titolo: 'ERP',
+      nota: 'Vendite · Acquisti · Contabilità',
       link: [
-        { etichetta: 'Dinvbox Files', href: '#controlla' },
-        { etichetta: 'Files', href: '#controlla' },
+        { etichetta: 'Vendite', href: '#erp' },
+        { etichetta: 'Acquisti', href: '#erp' },
+        { etichetta: 'Contabilità', href: '#erp' },
       ],
     },
     {
-      titolo: 'Cresci',
-      nota: 'Su misura',
+      titolo: 'Account',
+      nota: 'SaaS',
       link: [
-        { etichetta: 'Soluzioni su misura', href: '#cresci' },
-      ],
-    },
-    {
-      titolo: 'Risorse',
-      link: [
-        { etichetta: 'Calendario fiscale', href: '#risorse' },
-        { etichetta: 'Guide', href: '#risorse' },
-        { etichetta: 'Domande frequenti', href: '#faq' },
+        { etichetta: 'Crea account', href: 'https://app.rondo.technology' },
+        { etichetta: 'Accedi', href: 'https://app.rondo.technology' },
       ],
     },
     {
@@ -183,56 +197,12 @@ export const PIEDE = {
       ],
     },
   ] as const,
-  indirizzo: 'Via del Corso 123, Roma, Italia',
+  indirizzo: 'Roma, Italia',
   email: 'contatti@dinvbox.it',
   telefono: '+39 06 1234 5678',
 } as const;
 
-
-export const PIANI = [
-  {
-    nome: 'Free',
-    prezzo: '0,00 €',
-    periodo: '',
-    per: 'Per iniziare e provare senza impegno',
-    spedizioni: '3 invii',
-    chiavi: ['5 cataloghi', 'Multiazienda', 'Fatturazione elettronica'] as const,
-  },
-  {
-    nome: 'Base',
-    prezzo: '12,00 €',
-    periodo: '/mese',
-    per: 'Per il professionista in attività',
-    spedizioni: '10 invii',
-    chiavi: ['50 cataloghi', 'Invio via email', 'Proforma'] as const,
-  },
-  {
-    nome: 'Standard',
-    prezzo: '30,00 €',
-    periodo: '/mese',
-    per: 'Per i piccoli team',
-    spedizioni: '30 invii',
-    chiavi: ['100 cataloghi', 'Multiutente', 'Validazione XML'] as const,
-    evidenziato: true,
-  },
-  {
-    nome: 'Premium',
-    prezzo: '42,00 €',
-    periodo: '/mese',
-    per: 'Per aziende con volume',
-    spedizioni: '50 invii',
-    chiavi: ['Cataloghi illimitati', 'Fatture ricevute', 'Dropbox'] as const,
-  },
-] as const;
-
-export const PREZZI = {
-  titolo: 'Inizia gratis. Cambia piano quando la tua attività lo richiede.',
-  azione: 'Inizia con questo piano',
-} as const;
-
 export const SITO = {
-  titolo: 'Dinvbox Web Italia — Cresci senza perdere il controllo',
-  descrizione:
-    'Fatturazione elettronica, contabilità e gestione documentale in un\'unica piattaforma. ' +
-    'Strumenti per far crescere la tua attività e prendere il controllo delle tue tasse.',
+  titolo: 'Dinvbox',
+  descrizione: HERO_GLOBO.lead,
 } as const;

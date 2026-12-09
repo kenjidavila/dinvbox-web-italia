@@ -37,9 +37,9 @@ const bodoni = Bodoni_Moda({
   variable: '--font-display-loaded',
 });
 
-const SITE_TITLE = 'Dinvbox Web Italia';
+const SITE_TITLE = 'Dinvbox';
 const SITE_DESCRIPTION =
-  'Dinvbox Web Italia — Strumenti per far crescere la tua attività e prendere il controllo delle tue tasse.';
+  'Basta aspettare: emetti, ricevi, contabilizzi. Chiudi il mese senza fogli di calcolo.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://dinvbox.com'),

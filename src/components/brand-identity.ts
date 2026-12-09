@@ -58,9 +58,9 @@ export const CLAIMS = {
     ask: '¿Listo para tomar el control?',
   },
   it: {
-    lead: 'Strumenti per far crescere la tua attività e prendere il controllo delle tue tasse.',
-    tail: 'Fatturiamo elettronicamente dal 2009, prima che fosse obbligatorio.',
-    ask: 'Pronto a prendere il controllo?',
+    lead: 'Basta aspettare: emetti, ricevi, contabilizzi. Chiudi il mese senza fogli di calcolo.',
+    tail: 'Fatturiamo elettronicamente dal 2009, prima che fosse obbligatorio. Per partite IVA e piccole imprese.',
+    ask: 'Pronto a vedere i tuoi numeri chiari?',
   },
   nl: {
     lead: 'Tools om je bedrijf te laten groeien en grip te krijgen op je belastingen.',

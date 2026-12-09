@@ -1,12 +1,12 @@
 import { SiteNav } from './site-nav';
 import { SiteHero } from './site-hero';
-import { Verbos, Normativa, Pasos, Precios, Preguntas, Cierre } from './site-secciones';
+import { Fatturazione, Erp, Saas, Chiusura } from './site-secciones';
 import { SitePie } from './site-pie';
+import { CountryBar } from './country-bar';
 
 /**
- * El sitio web completo de Dinvbox Web Italia, con la estructura de
- * dinvbox-espana: navegación liquid glass, hero, secciones y pie.
- * Se muestra una vez que termina el ciclo del globo (zoom + explosión).
+ * Sitio web completo de Dinvbox (Italia), copy final definitivo.
+ * Se muestra tras el ciclo del globo. Incluye franja de sedes del grupo.
  */
 export function SiteItalia() {
   return (
@@ -14,14 +14,13 @@ export function SiteItalia() {
       <SiteNav />
       <main>
         <SiteHero />
-        <Verbos />
-        <Normativa />
-        <Pasos />
-        <Precios />
-        <Preguntas />
-        <Cierre />
+        <Fatturazione />
+        <Erp />
+        <Saas />
+        <Chiusura />
       </main>
       <SitePie />
+      <CountryBar />
     </div>
   );
 }

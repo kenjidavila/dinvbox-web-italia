@@ -140,7 +140,7 @@ export function Hero({ onZoomDone }: { onZoomDone?: () => void }) {
           <h1 className="relative">
             {/* Titulo accesible: el logo es una imagen, el texto queda para
                 lectores de pantalla y buscadores. */}
-            <span className="sr-only">Dinvbox Holding S.A.</span>
+            <span className="sr-only">Dinvbox</span>
 
             {/* `overflow-hidden` recorta el barrido: sin el, los dos logotipos
                 se verian deslizarse por encima y por debajo de la caja. */}

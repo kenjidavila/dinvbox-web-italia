@@ -189,6 +189,8 @@ export interface GlobeCanvasProps {
   calm?: boolean;
   /** Se invoca una vez cuando el zoom absorbente y la explosion terminan. */
   onZoomDone?: () => void;
+  /** Salta la animación: va directo al estado final (logo visible, globo en Italia). */
+  skipAnimation?: boolean;
 }
 
 interface Scene {
@@ -246,6 +248,7 @@ export function GlobeCanvas({
   onLogoIndexChange,
   calm = false,
   onZoomDone,
+  skipAnimation = false,
 }: GlobeCanvasProps) {
   const backRef = useRef<HTMLCanvasElement | null>(null);
   const dotsRef = useRef<HTMLCanvasElement | null>(null);
@@ -303,14 +306,19 @@ export function GlobeCanvas({
       // habia una sede elegida, hay que recogerla o el mundo volveria solo.
       focus: getFocus(),
       calm: 0,
-      cameraZ: ZOOM_START_Z,
-      zoomT: 0,
-      burst: 0,
+      cameraZ: skipAnimation ? ZOOM_TARGET_Z : ZOOM_START_Z,
+      zoomT: skipAnimation ? 1 : 0,
+      burst: skipAnimation ? 1 : 0,
     };
+    if (skipAnimation) {
+      // Saltar directo al logo tras montar
+      setTimeout(() => onZoomDoneRef.current?.(), 100);
+    }
     setReady((n) => n + 1);
     // Solo cuando la calidad CAMBIA de escalon: redimensionar dentro del mismo
     // escalon no reconstruye el campo.
-  }, [resolved]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resolved, skipAnimation]);
 
   useEffect(() => {
     const back = backRef.current;

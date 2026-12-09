@@ -64,7 +64,7 @@ function logoOfSlot(slot: number): number {
  * o sea justo debajo de la marca: dejarla puesta seria tapar con ella lo unico
  * que el usuario ha pedido ver.
  */
-export function Hero({ onZoomDone }: { onZoomDone?: () => void }) {
+export function Hero({ onZoomDone, skipAnimation = false }: { onZoomDone?: () => void; skipAnimation?: boolean }) {
   const [slot, setSlot] = useState(0);
   // Turno saliente. `null` mientras no hay relevo en curso.
   const [leaving, setLeaving] = useState<number | null>(null);
@@ -104,6 +104,7 @@ export function Hero({ onZoomDone }: { onZoomDone?: () => void }) {
         logoSeconds={LOGO_SECONDS}
         onLogoIndexChange={onLogoIndexChange}
         calm={showClaim}
+        skipAnimation={skipAnimation}
         onZoomDone={() => { setZoomDone(true); onZoomDone?.(); }}
       />
 

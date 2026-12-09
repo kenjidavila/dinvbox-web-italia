@@ -6,6 +6,8 @@ import { SiteItalia } from '@/components/site-italia';
 
 const VISTO_KEY = 'dinvbox-italia:animacion-vista';
 
+type Fase = 'cargando' | 'animacion' | 'sitio';
+
 /**
  * Página principal de Dinvbox Web Italia.
  *
@@ -16,13 +18,15 @@ const VISTO_KEY = 'dinvbox-italia:animacion-vista';
  *     y se muestra directamente el sitio web con el logo ya presente.
  */
 export default function Page() {
-  const [fase, setFase] = useState<'cargando' | 'animacion' | 'sitio'>('cargando');
+  const [fase, setFase] = useState<Fase>('cargando');
+  const [skipAnim, setSkipAnim] = useState(false);
 
   // Al montar: decidir si mostrar la animación o ir directo al sitio
   useEffect(() => {
     try {
       if (localStorage.getItem(VISTO_KEY)) {
-        setFase('sitio');
+        setSkipAnim(true);
+        setFase('animacion');
       } else {
         setFase('animacion');
       }
@@ -42,31 +46,18 @@ export default function Page() {
 
   if (fase === 'cargando') return null;
 
-  if (fase === 'sitio') {
-    return (
-      <main className="relative">
-        <SiteItalia />
-      </main>
-    );
-  }
+  const sitioVisible = fase === 'sitio';
 
   return (
     <main className="relative">
-      {/* Globo a opacidad total durante la animación; al terminar, atenuado */}
-      <div
-        className={`fixed inset-0 transition-opacity duration-[2000ms] ease-out ${
-          fase === 'sitio' ? 'opacity-[0.08] pointer-events-none' : 'opacity-100'
-        }`}
-        aria-hidden={fase === 'sitio'}
-      >
-        <Hero onZoomDone={onZoomDone} />
-      </div>
-      {/* Sitio web encima cuando termina */}
-      {fase === 'sitio' && (
-        <div className="relative z-10">
-          <SiteItalia />
+      {/* Si ya vio la animación, no montar el globo: solo el sitio */}
+      {!sitioVisible && (
+        <div className="fixed inset-0">
+          <Hero onZoomDone={onZoomDone} skipAnimation={skipAnim} />
         </div>
       )}
+      {/* Sitio web (directo si ya vio la animación, o tras el ciclo) */}
+      {sitioVisible && <SiteItalia />}
     </main>
   );
 }

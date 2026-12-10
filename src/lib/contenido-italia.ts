@@ -31,6 +31,7 @@ export const COPYRIGHT = '© Dinvbox Copyright 2026. Tutti i diritti riservati';
 export const NAV = [
   { etichetta: 'Fatturazione', href: '#fatturazione' },
   { etichetta: 'ERP', href: '#erp' },
+  { etichetta: 'Prezzi', href: '#prezzi' },
   { etichetta: 'Account', href: '#account' },
   { etichetta: 'Contatti', href: '#contatti' },
 ] as const;
@@ -201,6 +202,57 @@ export const PIEDE = {
   email: 'contatti@dinvbox.it',
   telefono: '+39 06 1234 5678',
 } as const;
+
+
+// ─── Piani e prezzi (alineados a lo que el producto soporta hoy) ───
+export const PREZZI = {
+  titolo: 'Scegli il piano che cresce con la tua azienda.',
+  notaAnnuale: 'Pagamento annuale',
+  notaMensile: 'Pagamento mensile',
+} as const;
+
+export const PIANI = [
+  {
+    nome: 'Starter',
+    codice: 'basic',
+    prezzoAnnuale: '29 €',
+    prezzoMensile: '35 €',
+    per: 'Per la piccola attività che inizia a fatturare in digitale.',
+    funzionalita: [
+      'Fatturazione elettronica attiva e passiva (SdI)',
+      'Conservazione a norma',
+      'Prima nota e scadenzario',
+      '1 azienda · 2 utenti',
+    ] as const,
+  },
+  {
+    nome: 'Contabilità',
+    codice: 'contabilita',
+    prezzoAnnuale: '59 €',
+    prezzoMensile: '69 €',
+    per: 'Il pacchetto principale per chi tiene la contabilità in casa.',
+    funzionalita: [
+      'Partita doppia e registri IVA',
+      'Liquidazione IVA, LIPE e F24',
+      'Conciliazione bancaria e bilanci',
+      'Accesso del commercialista · fino a 5 utenti',
+    ] as const,
+    evidenziato: true,
+  },
+  {
+    nome: 'Business',
+    codice: 'business',
+    prezzoAnnuale: '99 €',
+    prezzoMensile: '119 €',
+    per: 'Per chi ha più volume, magazzino e più aziende.',
+    funzionalita: [
+      'Magazzino e maggiore volume',
+      'API e permessi avanzati',
+      'Supporto telefonico',
+      'Condizioni speciali multi-azienda',
+    ] as const,
+  },
+] as const;
 
 export const SITO = {
   titolo: 'Dinvbox',

@@ -1,7 +1,7 @@
 import { SiteNav } from './site-nav';
 import { GlobeBackground } from './globe-background';
 import { SiteHero } from './site-hero';
-import { Fatturazione, Erp, Saas, Domande, Chiusura } from './site-secciones';
+import { Fatturazione, Erp, Saas, Prezzi, Domande, Chiusura } from './site-secciones';
 import { SitePie } from './site-pie';
 
 /**
@@ -19,6 +19,7 @@ export function SiteItalia() {
         <Fatturazione />
         <Erp />
         <Saas />
+        <Prezzi />
         <Domande />
         <Chiusura />
       </main>

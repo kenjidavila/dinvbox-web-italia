@@ -1,4 +1,4 @@
-import { FATTURAZIONE, ERP, SAAS, FAQ, CHIUSURA, ENLACES } from '@/lib/contenido-italia';
+import { FATTURAZIONE, ERP, SAAS, FAQ, CHIUSURA, ENLACES, PIANI, PREZZI } from '@/lib/contenido-italia';
 
 /**
  * Secciones del sitio con distribución densa: layout de dos columnas
@@ -136,6 +136,56 @@ export function Chiusura() {
             <path d="M5.4 10.6 10.6 5.4M6.6 5.4h4v4" />
           </svg>
         </a>
+      </div>
+    </section>
+  );
+}
+
+
+export function Prezzi() {
+  return (
+    <section className="py-14 sm:py-20" id="prezzi" style={{ background: 'rgba(0,0,0,0.025)' }}>
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="text-center">
+          <Kicker>{PREZZI.notaAnnuale}</Kicker>
+          <h2 className="mt-3 text-balance text-[var(--fs-title-1)] font-semibold tracking-[var(--tracking-display)] text-[#1d1d1f]">
+            {PREZZI.titolo}
+          </h2>
+        </div>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {PIANI.map((p) => (
+            <div
+              key={p.codice}
+              className={`glass flex flex-col rounded-[24px] p-7 ${
+                'evidenziato' in p && p.evidenziato ? 'ring-2 ring-[#0C376C]' : ''
+              }`}
+            >
+              <h3 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#1d1d1f]/50">{p.nome}</h3>
+              <p className="mt-3 text-[var(--fs-title-1)] font-semibold text-[#1d1d1f]">
+                {p.prezzoAnnuale}
+                <span className="text-[14px] font-normal text-[#1d1d1f]/50">/mese</span>
+              </p>
+              <p className="mt-1 text-[13px] text-[#1d1d1f]/50">
+                {PREZZI.notaMensile}: {p.prezzoMensile}/mese
+              </p>
+              <p className="mt-3 text-[14px] leading-[var(--lh-body)] text-[#1d1d1f]/60">{p.per}</p>
+              <ul className="mt-4 flex-1 space-y-2.5 border-t border-black/[0.06] pt-4">
+                {p.funzionalita.map((f) => (
+                  <li key={f} className="flex items-start gap-2 text-[14px] leading-[var(--lh-body)] text-[#1d1d1f]/70">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#009246]" aria-hidden="true" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={`https://app.rondo.technology/registro?plan=${p.codice}`}
+                className={`btn mt-6 w-full ${'evidenziato' in p && p.evidenziato ? 'btn-primary' : 'btn-glass'}`}
+              >
+                Scegli {p.nome}
+              </a>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

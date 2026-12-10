@@ -236,7 +236,8 @@ export const PIANI = [
     per: 'Il pacchetto principale per chi tiene la contabilità in casa.',
     funzionalita: [
       'Partita doppia e registri IVA',
-      'Liquidazione IVA, LIPE e F24',
+      'Registri IVA (vendite/acquisti) e report di liquidazione',
+      'LIPE e F24 · in arrivo',
       'Conciliazione bancaria e bilanci',
       'Accesso del commercialista · fino a 5 utenti',
     ] as const,

@@ -1,5 +1,5 @@
 /**
- * COPY FINAL DEFINITIVO — www.rondo.technology (Dinvbox Web Italia)
+ * COPY FINAL DEFINITIVO — www.dinvbox.it (Dinvbox Web Italia)
  * Todo el texto del sitio en italiano.
  */
 
@@ -22,7 +22,7 @@ export const SEDES = [
   { id: 'do', name: 'Rep. Dominicana', lat: 18.8, lon: -70.2 },
   { id: 'uk', name: 'Londra', lat: 51.5, lon: -0.13 },
   { id: 'lu', name: 'Lussemburgo', lat: 49.8, lon: 6.1 },
-  { id: 'it', name: 'Italia', lat: 41.9, lon: 12.5, href: 'https://app.rondo.technology' },
+  { id: 'it', name: 'Italia', lat: 41.9, lon: 12.5, href: 'https://app.dinvbox.it' },
 ] as const;
 
 export const COPYRIGHT = '© Dinvbox Copyright 2026. Tutti i diritti riservati';
@@ -37,8 +37,8 @@ export const NAV = [
 ] as const;
 
 export const ENLACES = {
-  creaAccount: 'https://app.rondo.technology',
-  accedi: 'https://app.rondo.technology',
+  creaAccount: 'https://app.dinvbox.it',
+  accedi: 'https://app.dinvbox.it',
   scopri: '#fatturazione',
 } as const;
 
@@ -122,7 +122,7 @@ export const SAAS = {
     'Server e DB per cliente in Europa',
     'Pagamento online',
     'Niente cancellazione automatica',
-    'status.rondo.technology',
+    'status.dinvbox.it',
   ] as const,
 } as const;
 
@@ -178,8 +178,8 @@ export const PIEDE = {
       titolo: 'Account',
       nota: 'SaaS',
       link: [
-        { etichetta: 'Crea account', href: 'https://app.rondo.technology' },
-        { etichetta: 'Accedi', href: 'https://app.rondo.technology' },
+        { etichetta: 'Crea account', href: 'https://app.dinvbox.it' },
+        { etichetta: 'Accedi', href: 'https://app.dinvbox.it' },
       ],
     },
     {

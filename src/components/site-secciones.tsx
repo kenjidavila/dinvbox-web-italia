@@ -182,7 +182,7 @@ export function Prezzi() {
                 ))}
               </ul>
               <a
-                href={`https://app.rondo.technology/registro?plan=${p.codice}`}
+                href={`https://app.dinvbox.it/registro?plan=${p.codice}`}
                 className={`btn mt-6 w-full ${'evidenziato' in p && p.evidenziato ? 'btn-primary' : 'btn-glass'}`}
               >
                 Scegli {p.nome}

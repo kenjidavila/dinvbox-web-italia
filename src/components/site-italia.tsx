@@ -1,4 +1,5 @@
 import { SiteNav } from './site-nav';
+import { GlobeBackground } from './globe-background';
 import { SiteHero } from './site-hero';
 import { Fatturazione, Erp, Saas, Domande, Chiusura } from './site-secciones';
 import { SitePie } from './site-pie';
@@ -10,6 +11,8 @@ import { SitePie } from './site-pie';
 export function SiteItalia() {
   return (
     <div className="relative bg-[#FEFEFE]">
+      {/* Globo girando como background atenuado detrás de todo */}
+      <GlobeBackground />
       <SiteNav />
       <main>
         <SiteHero />

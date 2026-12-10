@@ -191,6 +191,8 @@ export interface GlobeCanvasProps {
   onZoomDone?: () => void;
   /** Salta la animación: va directo al estado final (logo visible, globo en Italia). */
   skipAnimation?: boolean;
+  /** Sin zoom absorbente: el globo solo gira libre, sin acercarse. Para usarlo de background. */
+  noZoom?: boolean;
 }
 
 interface Scene {
@@ -249,6 +251,7 @@ export function GlobeCanvas({
   calm = false,
   onZoomDone,
   skipAnimation = false,
+  noZoom = false,
 }: GlobeCanvasProps) {
   const backRef = useRef<HTMLCanvasElement | null>(null);
   const dotsRef = useRef<HTMLCanvasElement | null>(null);
@@ -269,6 +272,9 @@ export function GlobeCanvas({
 
   const onZoomDoneRef = useRef(onZoomDone);
   onZoomDoneRef.current = onZoomDone;
+
+  const noZoomRef = useRef(noZoom);
+  noZoomRef.current = noZoom;
 
   // La calidad se decide MIDIENDO la pantalla, no se fija de antemano. Y se
   // vuelve a decidir al redimensionar: girar el movil cambia el lado menor del
@@ -428,6 +434,10 @@ export function GlobeCanvas({
           s.rotY += dt * spinRate * (1 - (1 - CALM_SPIN) * s.calm);
         }
 
+        // ── Zoom absorbente (desactivado si es background) ────────────
+        if (noZoomRef.current) {
+          // Solo gira libre, sin acercarse
+        } else {
         // ── Zoom absorbente hacia Italia en ALTA CALIDAD ──────────────
         // La camara se acerca de 3.05 a 1.08. Las particulas NO se deforman:
         // el shader compensa la perspectiva con persp=(cameraZ-1)/denom, asi
@@ -445,6 +455,7 @@ export function GlobeCanvas({
           if (s.burst > 0.99 && prevZoomT < 0.999) {
             onZoomDoneRef.current?.();
           }
+        }
         }
 
         render(backCtx, frontCtx, renderer, s);

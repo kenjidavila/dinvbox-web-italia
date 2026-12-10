@@ -8,15 +8,6 @@ import { HERO, ENLACES, ROTULOS } from '@/lib/contenido-italia';
 export function SiteHero() {
   return (
     <header className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 pb-16 pt-24 text-center sm:min-h-[100vh] sm:px-6 sm:pb-20 sm:pt-24">
-      <p className="glass mb-6 inline-flex items-center gap-2 rounded-[var(--radius-pill)] px-4 py-1.5 text-[11px] sm:mb-8 sm:gap-2.5 sm:px-5 sm:py-2 sm:text-[13px] font-medium uppercase tracking-[0.14em] text-[#0C376C]">
-        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
-          <path d="M8 1.6 14.6 5 8 8.4 1.4 5z" fill="#009246" />
-          <path d="M2.6 8 8 10.8 13.4 8" stroke="#009246" strokeWidth="1.2" fill="none" />
-          <path d="M2.6 11 8 13.8 13.4 11" stroke="#CE2B37" strokeWidth="1.2" fill="none" />
-        </svg>
-        {HERO.cappello}
-      </p>
-
       <h1
         className="max-w-4xl text-balance font-[family-name:var(--sans)] text-[clamp(2rem,8vw,3rem)] font-semibold leading-[var(--lh-display)] tracking-[var(--tracking-display)] text-[#1d1d1f]"
         style={{ fontSize: 'clamp(2.5rem, 7vw, var(--fs-display-1))' }}

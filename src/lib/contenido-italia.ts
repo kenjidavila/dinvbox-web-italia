@@ -207,8 +207,9 @@ export const PIEDE = {
 // ─── Piani e prezzi (alineados a lo que el producto soporta hoy) ───
 export const PREZZI = {
   titolo: 'Scegli il piano che cresce con la tua azienda.',
-  notaAnnuale: 'Pagamento annuale',
-  notaMensile: 'Pagamento mensile',
+  subtitulo: 'Prezzi in €/mese. Con pagamento annuale paghi 12 mesi e ottieni lo sconto. Con pagamento mensile il prezzo è quello indicato tra parentesi.',
+  notaAnnuale: 'Annuale (scontato)',
+  notaMensile: 'Mensile',
 } as const;
 
 export const PIANI = [
@@ -217,6 +218,7 @@ export const PIANI = [
     codice: 'basic',
     prezzoAnnuale: '29 €',
     prezzoMensile: '35 €',
+    totaleAnnuale: '348 €/anno (invece di 420 €)',
     per: 'Per la piccola attività che inizia a fatturare in digitale.',
     funzionalita: [
       'Fatturazione elettronica attiva e passiva (SdI)',
@@ -230,6 +232,7 @@ export const PIANI = [
     codice: 'contabilita',
     prezzoAnnuale: '59 €',
     prezzoMensile: '69 €',
+    totaleAnnuale: '708 €/anno (invece di 828 €)',
     per: 'Il pacchetto principale per chi tiene la contabilità in casa.',
     funzionalita: [
       'Partita doppia e registri IVA',
@@ -244,6 +247,7 @@ export const PIANI = [
     codice: 'business',
     prezzoAnnuale: '99 €',
     prezzoMensile: '119 €',
+    totaleAnnuale: '1.188 €/anno (invece di 1.428 €)',
     per: 'Per chi ha più volume, magazzino e più aziende.',
     funzionalita: [
       'Magazzino e maggiore volume',

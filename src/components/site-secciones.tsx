@@ -146,11 +146,12 @@ export function Prezzi() {
   return (
     <section className="py-14 sm:py-20" id="prezzi" style={{ background: 'rgba(0,0,0,0.025)' }}>
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="text-center">
-          <Kicker>{PREZZI.notaAnnuale}</Kicker>
+        <div className="mx-auto max-w-2xl text-center">
+          <Kicker>Prezzi IVA esclusa</Kicker>
           <h2 className="mt-3 text-balance text-[var(--fs-title-1)] font-semibold tracking-[var(--tracking-display)] text-[#1d1d1f]">
             {PREZZI.titolo}
           </h2>
+          <p className="mt-3 text-[15px] leading-[var(--lh-body)] text-[#1d1d1f]/60">{PREZZI.subtitulo}</p>
         </div>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PIANI.map((p) => (
@@ -165,8 +166,11 @@ export function Prezzi() {
                 {p.prezzoAnnuale}
                 <span className="text-[14px] font-normal text-[#1d1d1f]/50">/mese</span>
               </p>
+              <p className="mt-1 text-[12px] font-medium text-[#009246]">
+                {PREZZI.notaAnnuale}: {p.totaleAnnuale}
+              </p>
               <p className="mt-1 text-[13px] text-[#1d1d1f]/50">
-                {PREZZI.notaMensile}: {p.prezzoMensile}/mese
+                {PREZZI.notaMensile}: {p.prezzoMensile}/mese (senza sconto)
               </p>
               <p className="mt-3 text-[14px] leading-[var(--lh-body)] text-[#1d1d1f]/60">{p.per}</p>
               <ul className="mt-4 flex-1 space-y-2.5 border-t border-black/[0.06] pt-4">

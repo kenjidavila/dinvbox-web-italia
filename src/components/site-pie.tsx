@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { PIEDE } from '@/lib/contenido-italia';
+import { COPYRIGHT, PIEDE } from '@/lib/contenido-italia';
 
 /**
  * Pie de página con logo de Italia, columnas de enlaces y datos de contacto.
@@ -20,6 +20,16 @@ export function SitePie() {
             />
             <p className="mt-4 text-sm font-medium text-white/80">{PIEDE.descrittore}</p>
             <p className="mt-2 text-sm text-white/50">{PIEDE.motto}</p>
+            <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Metodi di pagamento accettati">
+              {PIEDE.pagamenti.map((p) => (
+                <span
+                  key={p}
+                  className="rounded border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/60"
+                >
+                  {p}
+                </span>
+              ))}
+            </div>
           </div>
 
           <nav className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6" aria-label="Piè di pagina">
@@ -48,6 +58,12 @@ export function SitePie() {
           <a href={`mailto:${PIEDE.email}`} className="transition-colors hover:text-white">{PIEDE.email}</a>
           <a href={`tel:${PIEDE.telefono.replace(/\s/g, '')}`} className="transition-colors hover:text-white">{PIEDE.telefono}</a>
         </address>
+
+        <div className="mt-6 flex flex-col gap-2 border-t border-white/10 pt-5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/35 sm:flex-row sm:items-center sm:justify-between">
+          <span>{PIEDE.datiLegali}</span>
+          <span>{COPYRIGHT}</span>
+          <span>{PIEDE.versione}</span>
+        </div>
       </div>
     </footer>
   );

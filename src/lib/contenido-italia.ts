@@ -163,6 +163,8 @@ export const PIEDE = {
       link: [
         { etichetta: 'Fatturazione elettronica', href: '#fatturazione' },
         { etichetta: 'Stato fatture', href: '#fatturazione' },
+        { etichetta: 'Conservazione a norma', href: '#fatturazione' },
+        { etichetta: 'Fatture passive (acquisti)', href: '#fatturazione' },
       ],
     },
     {
@@ -172,35 +174,47 @@ export const PIEDE = {
         { etichetta: 'Vendite', href: '#erp' },
         { etichetta: 'Acquisti', href: '#erp' },
         { etichetta: 'Contabilità', href: '#erp' },
+        { etichetta: 'Scadenzario', href: '#erp' },
       ],
     },
     {
       titolo: 'Account',
       nota: 'SaaS',
       link: [
-        { etichetta: 'Crea account', href: 'https://app.dinvbox.it' },
-        { etichetta: 'Accedi', href: 'https://app.dinvbox.it' },
+        { etichetta: 'Crea account', href: 'https://app.dinvbox.it/registro' },
+        { etichetta: 'Accedi', href: 'https://app.dinvbox.it/login' },
+        { etichetta: 'Piani e prezzi', href: '#prezzi' },
+        { etichetta: 'Domande frequenti', href: '#faq' },
       ],
     },
     {
       titolo: 'Azienda',
       link: [
-        { etichetta: 'Chi siamo', href: '#' },
+        { etichetta: 'Chi siamo', href: '#account' },
         { etichetta: 'Contatti', href: '#contatti' },
       ],
     },
     {
       titolo: 'Legale',
       link: [
-        { etichetta: 'Termini', href: '#' },
-        { etichetta: 'Privacy', href: '#' },
-        { etichetta: 'Cookie', href: '#' },
+        { etichetta: 'Termini di servizio', href: '/legal#termini' },
+        { etichetta: 'Privacy (GDPR)', href: '/legal#privacy' },
+        { etichetta: 'Cookie', href: '/legal#cookie' },
+        { etichetta: 'Recesso e rimborso', href: '/legal#recesso' },
+        { etichetta: 'Aviso legal', href: '/legal#avviso' },
       ],
     },
   ] as const,
   indirizzo: 'Roma, Italia',
   email: 'contatti@dinvbox.it',
   telefono: '+39 06 1234 5678',
+  // Línea de identidad legal (como PIE_IDENTIDAD de ELISE): en Italia conviene
+  // publicar la razón social y la P.IVA del prestador (L. 62/2001 / D.Lgs. 70/2003).
+  // TODO: completar PIVA con la de la entidad que presta el servicio en Italia.
+  datiLegali: 'Dinvbox Holding S.L. · Madrid (ES) · P.IVA IT da asignar · PEC: info@pec.dinvbox.it',
+  // Sellos de pago (equivalente a PaymentMarks de ELISE): lo que acepta Stripe Checkout.
+  pagamenti: ['Visa', 'Mastercard', 'Apple Pay', 'Google Pay', 'Klarna', 'Amazon Pay', 'Stripe'],
+  versione: 'v1.0.0',
 } as const;
 
 

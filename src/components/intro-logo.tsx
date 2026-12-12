@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
 /**
@@ -33,12 +32,11 @@ export function IntroLogo() {
       style={{ opacity }}
       aria-hidden="true"
     >
-      <Image
-        src="/logos/italia.png"
+      {/* SVG vectorial original (con los contrapunzones correctos de b/d) */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/logos/italia.svg"
         alt="Dinvbox Italia"
-        width={280}
-        height={76}
-        priority
         className="h-auto w-[200px] sm:w-[280px]"
       />
     </div>

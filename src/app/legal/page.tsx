@@ -30,7 +30,7 @@ const sections: { id: string; title: string; body: string[] }[] = [
     body: [
       'Dinvbox è un software gestionale con fatturazione elettronica (SdI) integrata. Non sostituisce il commercialista: le Tax e le scadenze fiscali restano responsabilità dell\'utente, che deve verificare i dati prima dell\'invio allo SdI.',
       'L\'account si crea con email e password e richiede il pagamento di un piano (Starter, Contabilità o Business) tramite Stripe. I prezzi sono in euro, IVA esclusa: l\'IVA italiana viene calcolata e aggiunta automaticamente al checkout. Il ciclo annuale si addebita in un\'unica soluzione; quello mensile ogni mese.',
-      'Puoi cambiare piano o ciclo da «Mi cuenta»; le modifiche si applicano al ciclo successivo e l'eventuale ampliamento viene prorated. Puoi cancellare la sottoscrizione in qualsiasi momento dal portale Stripe: l\'accesso resta attivo fino alla fine del periodo già pagato.',
+      'Puoi cambiare piano o ciclo da «Mi cuenta»; le modifiche si applicano al ciclo successivo e l\'eventuale ampliamento viene prorated. Puoi cancellare la sottoscrizione in qualsiasi momento dal portale Stripe: l\'accesso resta attivo fino alla fine del periodo già pagato.',
       'In caso di mancato pagamento, Stripe riprova il addebito e ti avvisiamo via email; dopo il periodo di grazia indicato nelle condizioni, la sottoscrizione viene sospesa e i dati conservati per 90 giorni, durante i quali puoi esportarli.',
       'Il servizio viene fornito «così com\'è». Dinvbox non è responsabile di danni indiretti derivanti dall\'uso del software, nei limiti di legge.',
     ],

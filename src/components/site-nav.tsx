@@ -1,16 +1,54 @@
 'use client';
 
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
 import { NAV, ENLACES, HERO } from '@/lib/contenido-italia';
 
 /**
  * Barra de navegación con LIQUID GLASS de elise-web: capsula pill con
  * .glass (vidrio esmerilado con canto refractado), logo a la izquierda,
  * enlaces al centro, acciones a la derecha con .btn y .btn-primary.
+ *
+ * Al hacer scroll hacia abajo se aparta (como en elise-web): el disparador
+ * es la DIRECCIÓN del scroll, no la posición. Umbral de 10px para que el
+ * rebote elástico de iOS no la haga parpadear, y los primeros 90px no la
+ * esconden (ahí todavía se lee como parte de la portada).
  */
 export function SiteNav() {
+  const [apartada, setApartada] = useState(false);
+
+  useEffect(() => {
+    let ultimo = window.scrollY;
+    let pendiente = false;
+    const UMBRAL = 10;
+    const ZONA_ALTA = 90;
+
+    const alRodar = () => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(() => {
+        pendiente = false;
+        const y = window.scrollY;
+        if (y < ZONA_ALTA) {
+          ultimo = y;
+          setApartada(false);
+          return;
+        }
+        const delta = y - ultimo;
+        if (Math.abs(delta) < UMBRAL) return;
+        ultimo = y;
+        setApartada(delta > 0);
+      });
+    };
+
+    window.addEventListener('scroll', alRodar, { passive: true });
+    return () => window.removeEventListener('scroll', alRodar);
+  }, []);
+
   return (
-    <div className="fixed inset-x-0 top-0 z-20 px-3 pt-3 sm:px-6 sm:pt-5">
+    <div
+      className={`site-nav-marco fixed inset-x-0 top-0 z-20 px-3 pt-3 sm:px-6 sm:pt-5${apartada ? ' nav-apartada' : ''}`}
+    >
       <nav
         className="glass mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-[24px] px-4 py-2.5 sm:gap-4 sm:rounded-[var(--radius-pill)] sm:px-5 sm:py-3"
         aria-label="Navigazione principale"

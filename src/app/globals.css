@@ -259,3 +259,31 @@ body {
 .btn-ghost {
   color: #0C376C;
 }
+
+/* Nav superior: se aparta al hacer scroll hacia abajo (patrón de elise-web) */
+.site-nav-marco {
+  transition: opacity 0.3s ease;
+}
+
+.site-nav-marco nav {
+  transition: transform 0.3s ease;
+}
+
+.site-nav-marco.nav-apartada {
+  opacity: 0;
+}
+
+.site-nav-marco.nav-apartada nav {
+  transform: translateY(-14px);
+  pointer-events: none;
+}
+
+/* El foco la trae de vuelta: quien llega tabulando tiene que ver dónde está */
+.site-nav-marco.nav-apartada:focus-within {
+  opacity: 1;
+}
+
+.site-nav-marco.nav-apartada:focus-within nav {
+  transform: none;
+  pointer-events: auto;
+}

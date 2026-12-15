@@ -12,10 +12,13 @@ export function SiteHero() {
     <header className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 pb-16 pt-24 text-center sm:min-h-[100vh] sm:px-6 sm:pb-20 sm:pt-24">
       {/* Globo del mundo (repo dinvbox-web) como background discreto del hero */}
       <div
-        className="pointer-events-none absolute inset-0 z-0 opacity-[0.30] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_42%,black_25%,transparent_72%)]"
+        className="pointer-events-none absolute inset-0 z-0 opacity-[0.30] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_55%,black_30%,transparent_75%)]"
         aria-hidden="true"
       >
-        <GlobeCanvas logoCount={1} revolutionSeconds={140} logoSeconds={140} calm noZoom />
+        {/* Bajado para que la nav no le corte la parte superior */}
+        <div className="absolute inset-0 translate-y-[12%]">
+          <GlobeCanvas logoCount={1} revolutionSeconds={140} logoSeconds={140} calm noZoom />
+        </div>
       </div>
 
       <div className="relative z-10 flex w-full flex-col items-center">

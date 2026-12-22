@@ -1,18 +1,18 @@
 'use client';
 
 /**
- * Efecto navideño: nevada en canvas + copos y destellos dorados flotando
- * en las esquinas. Port 1:1 del componente `navidad.tsx` de dinvbox-web
- * (mismos 44 copos con semilla determinista 1225, mismos colores y decos).
+ * Efecto navideño: nevada en canvas + copos y estrellas SVG que CAEN como
+ * nieve por toda la pantalla. Port del componente `navidad.tsx` de
+ * dinvbox-web, con los decos de esquina convertidos en partículas que caen.
  *
  * - Ocupa el viewport entero (`position:fixed`) y no intercepta clicks
  *   (`pointer-events:none`); fuera del árbol accesible.
- * - `prefers-reduced-motion`: dibuja un fotograma fijo, sin animación.
+ * - `prefers-reduced-motion`: un fotograma fijo de nieve, sin decos animados.
  * - Se limpia solo al desmontar (rAF + resize).
  *
  * Retiro programado: el efecto se auto-desactiva a partir de `EXPIRA`
  * (07 de enero, fin de día, hora local). Para quitarlo antes, basta borrar
- * este componente y su uso en `app/layout.tsx`.
+ * este componente y su uso en el layout.
  */
 
 import { useEffect, useRef, useState } from 'react';
@@ -23,11 +23,11 @@ const EXPIRA = new Date(2027, 0, 7, 23, 59, 59);
 type NavidadProps = {
   /** Capa del efecto. Por encima del contenido (40); ajusta si tapa modales. */
   zIndex?: number;
-  /** Número de copos. La referencia usa 44. */
+  /** Número de copos de nieve (canvas). La referencia usa 44. */
   flakes?: number;
   /** Cuántos de esos copos son "bokeh" (grandes y desenfocados). La referencia usa 7. */
   bokeh?: number;
-  /** Copos planos y destellos dorados flotando en las esquinas. */
+  /** Copos y estrellas SVG que caen como nieve. */
   decos?: boolean;
 };
 
@@ -49,22 +49,26 @@ const destelloSvg = (size: number) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}"><path fill="#e9b949" d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z"/></svg>`;
 
 type Deco = {
-  left?: string;
-  right?: string;
-  top: string;
+  left: string;
   tipo: 'copo' | 'destello';
   size: number;
   op: number;
   rot: string;
-  delay: string;
+  dur: number;
+  delay: number;
+  sway: number;
+  drift: number;
 };
 
-/** Las cuatro esquinas de la referencia (solo mitad superior del encuadre). */
+/** Copos y estrellas que caen repartidos por todo el ancho de la pantalla. */
 const DECOS: Deco[] = [
-  { left: '70px', top: '150px', tipo: 'copo', size: 56, op: 0.55, rot: '-12deg', delay: '0s' },
-  { right: '110px', top: '210px', tipo: 'destello', size: 44, op: 0.85, rot: '8deg', delay: '-2.4s' },
-  { left: '46px', top: '44%', tipo: 'destello', size: 26, op: 0.6, rot: '0deg', delay: '-4.2s' },
-  { right: '150px', top: '54%', tipo: 'copo', size: 34, op: 0.45, rot: '-6deg', delay: '-2.4s' },
+  { left: '7%',  tipo: 'copo',     size: 44, op: 0.70, rot: '-12deg', dur: 14, delay: -2,  sway: 26, drift: 30 },
+  { left: '19%', tipo: 'destello', size: 22, op: 0.90, rot: '8deg',   dur: 11, delay: -7,  sway: 18, drift: -24 },
+  { left: '33%', tipo: 'copo',     size: 30, op: 0.55, rot: '6deg',   dur: 16, delay: -11, sway: 32, drift: 40 },
+  { left: '48%', tipo: 'destello', size: 18, op: 0.85, rot: '0deg',   dur: 10, delay: -4,  sway: 14, drift: -18 },
+  { left: '62%', tipo: 'copo',     size: 38, op: 0.60, rot: '-6deg',  dur: 15, delay: -9,  sway: 24, drift: 26 },
+  { left: '77%', tipo: 'destello', size: 26, op: 0.85, rot: '10deg',  dur: 12, delay: -1,  sway: 20, drift: -30 },
+  { left: '90%', tipo: 'copo',     size: 32, op: 0.50, rot: '14deg',  dur: 17, delay: -13, sway: 28, drift: 22 },
 ];
 
 export function Navidad({ zIndex = 40, flakes = 44, bokeh = 7, decos = true }: NavidadProps) {
@@ -169,15 +173,28 @@ export function Navidad({ zIndex = 40, flakes = 44, bokeh = 7, decos = true }: N
     <>
       {decos && (
         <style>{`
-          @keyframes navidad-flota {
-            from { transform: translateY(0) rotate(var(--navidad-rot, 0deg)); }
-            to   { transform: translateY(-14px) rotate(var(--navidad-rot, 0deg)); }
+          @keyframes navidad-caer {
+            from { transform: translate3d(0, -12vh, 0); }
+            to   { transform: translate3d(var(--navidad-drift, 0px), 112vh, 0); }
+          }
+          @keyframes navidad-balanceo {
+            from { transform: translateX(calc(-1 * var(--navidad-sway, 20px))) rotate(var(--navidad-rot, 0deg)); }
+            to   { transform: translateX(var(--navidad-sway, 20px)) rotate(var(--navidad-rot, 0deg)); }
           }
           .navidad-deco {
             position: fixed;
+            top: 0;
             pointer-events: none;
-            animation: navidad-flota 7s ease-in-out infinite alternate;
+            animation: navidad-caer var(--navidad-dur, 14s) linear infinite;
+            animation-delay: var(--navidad-delay, 0s);
             z-index: ${zIndex};
+          }
+          .navidad-deco-inner {
+            opacity: var(--navidad-op, 0.7);
+            animation: navidad-balanceo 5s ease-in-out infinite alternate;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .navidad-deco { display: none; }
           }
         `}</style>
       )}
@@ -189,16 +206,23 @@ export function Navidad({ zIndex = 40, flakes = 44, bokeh = 7, decos = true }: N
             className="navidad-deco"
             style={{
               left: d.left,
-              right: d.right,
-              top: d.top,
-              opacity: d.op,
-              animationDelay: d.delay,
-              ['--navidad-rot' as string]: d.rot,
+              ['--navidad-dur' as string]: `${d.dur}s`,
+              ['--navidad-delay' as string]: `${d.delay}s`,
+              ['--navidad-drift' as string]: `${d.drift}px`,
             }}
-            dangerouslySetInnerHTML={{
-              __html: d.tipo === 'copo' ? copoSvg(d.size) : destelloSvg(d.size),
-            }}
-          />
+          >
+            <div
+              className="navidad-deco-inner"
+              style={{
+                ['--navidad-sway' as string]: `${d.sway}px`,
+                ['--navidad-rot' as string]: d.rot,
+                ['--navidad-op' as string]: String(d.op),
+              }}
+              dangerouslySetInnerHTML={{
+                __html: d.tipo === 'copo' ? copoSvg(d.size) : destelloSvg(d.size),
+              }}
+            />
+          </div>
         ))}
       <canvas
         ref={canvasRef}

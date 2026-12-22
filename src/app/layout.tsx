@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { headers } from 'next/headers';
 import { Bodoni_Moda, Inter } from 'next/font/google';
+import { Navidad } from '@/components/navidad';
 import './globals.css';
 
 /**
@@ -76,7 +77,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
   return (
     <html lang="it" className={`${bodoni.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Navidad />
+      </body>
     </html>
   );
 }

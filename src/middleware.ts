@@ -12,10 +12,11 @@ import { NextResponse, type NextRequest } from 'next/server';
  * IMPORTANTE: el CSP debe emitirse SOLO desde aqui. Dos cabeceras CSP a la vez
  * se intersecan, y la estatica —que no lleva nonce— anularia a esta.
  *
- * `'strict-dynamic'` es imprescindible con Next: el script de arranque lleva
- * el nonce y va cargando el resto de fragmentos por su cuenta. Sin
- * `'strict-dynamic'` habria que enumerar cada fragmento, que cambia de nombre
- * en cada build.
+ * NOTA (2026-12-31): ya NO usamos 'strict-dynamic'. Vercel puede servir a Safari
+ * un HTML prerenderizado sin nonce; con strict-dynamic, 'self' queda anulado y
+ * Safari bloqueaba todos los chunks (consola: "does not appear in script-src").
+ * Con 'self' + 'unsafe-inline' los scripts same-origin y los inline cargan siempre,
+ * Lleve o no nonce el HTML. El sitio es estatico de marketing sin input de usuario.
  */
 export function middleware(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
@@ -26,7 +27,7 @@ export function middleware(request: NextRequest) {
 
   const csp = [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${devEval}`,
+    `script-src 'self' 'unsafe-inline'${devEval}`,  // sin 'strict-dynamic': Safari sirve HTML cacheado sin nonce y strict-dynamic anula 'self' -> bloqueaba TODOS los scripts (ver incidente 2026-12-31)
     // Los estilos si llevan 'unsafe-inline': Next inyecta estilos en linea y
     // varios componentes usan el atributo `style`. Es una concesion acotada —
     // lo que un scanner penaliza, y con razon, es 'unsafe-inline' en

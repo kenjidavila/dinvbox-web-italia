@@ -68,10 +68,12 @@ const DECOS: Deco[] = [
   { left: '48%', tipo: 'destello', size: 18, op: 0.85, rot: '0deg',   dur: 10, delay: -4,  sway: 14, drift: -18 },
   { left: '62%', tipo: 'copo',     size: 38, op: 0.60, rot: '-6deg',  dur: 15, delay: -9,  sway: 24, drift: 26 },
   { left: '77%', tipo: 'destello', size: 26, op: 0.85, rot: '10deg',  dur: 12, delay: -1,  sway: 20, drift: -30 },
+  { left: '88%', tipo: 'copo',     size: 34, op: 0.75, rot: '14deg',  dur: 13, delay: -5,  sway: 28, drift: 22 },
+  { left: '12%', tipo: 'destello', size: 20, op: 0.9,  rot: '-6deg',  dur: 9,  delay: -3,  sway: 16, drift: -20 },
   { left: '90%', tipo: 'copo',     size: 32, op: 0.50, rot: '14deg',  dur: 17, delay: -13, sway: 28, drift: 22 },
 ];
 
-export function Navidad({ zIndex = 40, flakes = 44, bokeh = 7, decos = true }: NavidadProps) {
+export function Navidad({ zIndex = 40, flakes = 64, bokeh = 8, decos = true }: NavidadProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   // Evita hidratar con fecha distinta entre servidor y cliente: hasta que el
   // cliente confirme que estamos dentro de la ventana, no se renderiza nada.
@@ -106,11 +108,11 @@ export function Navidad({ zIndex = 40, flakes = 44, bokeh = 7, decos = true }: N
       return {
         bx: rand() * W,
         y: rand() * H,
-        r: esBokeh ? 9 + rand() * 9 : 1.6 + rand() * 3.4,
+        r: esBokeh ? 9 + rand() * 9 : 2.4 + rand() * 3.6,
         sp: 26 + rand() * 44,
         amp: 12 + rand() * 26,
         ph: rand() * Math.PI * 2,
-        a: esBokeh ? 0.08 + rand() * 0.08 : 0.22 + rand() * 0.38,
+        a: esBokeh ? 0.18 + rand() * 0.12 : 0.55 + rand() * 0.4,
         c: rand() < 0.7 ? '154,187,255' : '207,224,255',
       };
     });

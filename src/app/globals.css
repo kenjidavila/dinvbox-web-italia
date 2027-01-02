@@ -303,3 +303,10 @@ main section a[href^="#"], footer a[href] {
   align-items: center;
   min-height: 40px;
 }
+
+/* El enlace del logo del nav también es objetivo táctil (>= 40px) */
+.site-nav-marco nav a[aria-label] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}

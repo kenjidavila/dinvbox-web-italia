@@ -64,7 +64,7 @@ export function SiteNav() {
           />
         </a>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {NAV.map((s) => (
             <a
               key={s.etichetta}

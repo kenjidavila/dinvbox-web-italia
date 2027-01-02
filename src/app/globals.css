@@ -296,3 +296,12 @@ body {
   .site-nav-marco nav .btn { white-space: nowrap; }
   .site-nav-marco nav .btn-primary { padding: 8px 12px !important; font-size: 12px !important; }
 }
+
+/* Móvil: objetivos táctiles >= 40px en enlaces de ancla dentro del contenido */
+@media (max-width: 768px) {
+  main section a[href^="#"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+}

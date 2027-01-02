@@ -287,3 +287,12 @@ body {
   transform: none;
   pointer-events: auto;
 }
+
+/* Móvil angosto (<=400px): compactar la nav para que logo + CTA quepan sin overflow */
+@media (max-width: 400px) {
+  .site-nav-marco { padding-left: 8px; padding-right: 8px; padding-top: 8px; }
+  .site-nav-marco nav { padding: 8px 12px; gap: 6px; }
+  .site-nav-marco nav a[aria-label] img { width: 64px !important; }
+  .site-nav-marco nav .btn { white-space: nowrap; }
+  .site-nav-marco nav .btn-primary { padding: 8px 12px !important; font-size: 12px !important; }
+}
